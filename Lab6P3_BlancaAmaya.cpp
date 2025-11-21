@@ -1,19 +1,84 @@
-// Lab6P3_BlancaAmaya.cpp : Este archivo contiene la función "main". La ejecución del programa comienza y termina ahí.
-//
-
 #include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+// Ver animales --> Refugio
+void VerAnimales() {
+
 }
 
-// Ejecutar programa: Ctrl + F5 o menú Depurar > Iniciar sin depurar
-// Depurar programa: F5 o menú Depurar > Iniciar depuración
+// Añadir Animales --> Refugio
+void AgregarAnimal() {
 
-// Sugerencias para primeros pasos: 1. Use la ventana del Explorador de soluciones para agregar y administrar archivos
-//   2. Use la ventana de Team Explorer para conectar con el control de código fuente
-//   3. Use la ventana de salida para ver la salida de compilación y otros mensajes
-//   4. Use la ventana Lista de errores para ver los errores
-//   5. Vaya a Proyecto > Agregar nuevo elemento para crear nuevos archivos de código, o a Proyecto > Agregar elemento existente para agregar archivos de código existentes al proyecto
-//   6. En el futuro, para volver a abrir este proyecto, vaya a Archivo > Abrir > Proyecto y seleccione el archivo .sln
+}
+
+void Refugio() {
+    int opcion;
+    bool resp = true;
+    while (resp) {
+        cout << "*-*-*-*-*-*-*-*-*-*-* Menú Adoptador *-*-*-*-*-*-*-*-*-*-*" << endl;
+        cout << "1. Añadir Animal" << endl;
+        cout << "2. Ver Animales" << endl;
+        cout << "3. Dar en Adopción" << endl;
+        cout << "4. Salir." << endl; cin >> opcion;
+        switch (opcion) {
+        case 1:
+
+        case 2:
+
+        case 3:
+
+        case 4:
+
+        default:
+
+        }
+    }
+}
+
+void GestionMascotas() {
+    int opcion;
+    bool resp = true;
+    while (resp) {
+        cout << "*-*-*-*-*-*-*-*-*-*-* MENÚ *-*-*-*-*-*-*-*-*-*-*" << endl;
+        cout << "¿Qué eres tú?" << endl;
+        cout << "1. Refugio" << endl;
+        cout << "2. Adoptador" << endl;
+        cout << "3. Ninguno, salir. " << endl;
+        cout << "Ingrese qué cargo desempeñar en el sistema: "; cin >> opcion;
+        switch (opcion) {
+        case 1:
+
+        case 2:
+
+        case 3:
+
+        default:
+
+        }
+    }
+}
+
+void menu() {
+    int opcion;
+    bool resp = true;
+    while (resp) {
+        cout << "*-*-*-*-*-*-*-*-*-*-* MENÚ *-*-*-*-*-*-*-*-*-*-*" << endl;
+        cout << "1. Gestión, Adopción, y Cuidado de Mascotas" << endl;
+        cout << "2. Salir." << endl;
+        cout << "Ingrese opción: "; cin >> opcion;
+        switch (opcion) {
+        case 1:
+
+        case 2:
+            cout << "Saliendo..." << endl;
+            resp = false;
+            break;
+        default:
+            cout << "Opcion invalida" << endl;
+            break;
+        }
+    }
+}
+int main() {
+    
+}
