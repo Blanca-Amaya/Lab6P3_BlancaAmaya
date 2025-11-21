@@ -39,14 +39,6 @@ void Refugio::mostrarAnimalesAdoptados() const {
 	}
 }
 
-//void Refugio::acariciar(Animal* a) {
-//	a->setFelicidad(+30);
-//}
-//
-//void Refugio::alimentar(Animal* a) {
-//	a->setAlimentacion(+40);
-//}
-
 // 3. Dar en Adopcion
 Animal* Refugio::darEnAdopcion(int indice, Adoptador* adoptador) {
 	// Verificar si hay animales disponibles para adoptar
