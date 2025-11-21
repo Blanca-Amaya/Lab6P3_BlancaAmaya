@@ -80,6 +80,9 @@ void mostrarEstadisticasRefugio(const Refugio& refugio) {
 		}
 	}
 
+	cout << "Gatos refugiados: " << gatos << endl;
+	cout << "Perros refugiados: " << perros << endl;
+
 	// Animales adoptados
 	for (auto animal : refugio.animalesAdoptados) {
 		if (animal->getTipo() == "Gato") {
@@ -90,6 +93,8 @@ void mostrarEstadisticasRefugio(const Refugio& refugio) {
 		}
 	}
 
+	cout << "Gatos refugiados y adoptados: " << gatos << endl;
+	cout << "Perros refugiados y adoptados: " << perros << endl;
 }
 
 bool Refugio::tieneAnimales() const {
