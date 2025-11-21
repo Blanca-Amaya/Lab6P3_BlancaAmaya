@@ -43,7 +43,7 @@ void menuAdoptador() {
 
 // Ver animales --> Refugio
 void VerAnimales() {
-
+    
 }
 
 // Añadir Animales --> Refugio
@@ -55,7 +55,7 @@ void AgregarAnimal() {
     cout << "Ingrese opción: "; cin >> opcion;
 }
 
-void Refugio() {
+void menuRefugio() {
     int opcion;
     bool resp = true;
     while (resp) {
@@ -92,11 +92,15 @@ void GestionMascotas() {
         cout << "Ingrese qué cargo desempeñar en el sistema: "; cin >> opcion;
         switch (opcion) {
         case 1:
-            
+            menuAdoptador();
+            break;
         case 2:
-
+            menuRefugio();
+            break;
         case 3:
-
+            cout << "Saliendo..." << endl;
+            resp = false;
+            break;
         default:
             cout << "Opcion invalida" << endl;
             break;
