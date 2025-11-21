@@ -16,19 +16,17 @@ public:
 	void agregarAnimal(Animal* animal);
 	void mostrarAnimales() const;
 	void mostrarAnimalesAdoptados() const;
-	Animal* darEnAdopcion(int indice, Adoptador* adoptador);
-
+	
 	// Getters
 	vector<Animal*> getAnimales();
 	vector<Animal*> getAnimalesAdoptados();
 
-	//// Setters
-	//void setAnimales();
-	//void setAnimalesAdoptados();
-
 	friend void mostrarEstadisticasRefugio(const Refugio& refugio);
-
 	bool tieneAnimales() const;
 	bool tieneAnimalesAdoptados() const;
+
+	void darEnAdopcion(Animal* animal, Adoptador* adoptador);
+	vector<Animal*> getAnimales() const;
+
 };
 

@@ -40,13 +40,13 @@ void Refugio::mostrarAnimalesAdoptados() const {
 }
 
 // 3. Dar en Adopcion
-Animal* Refugio::darEnAdopcion(int indice, Adoptador* adoptador) {
-	// Verificar si hay animales disponibles para adoptar
-	if (!tieneAnimales()) {
-		cout << "No hay algun animal para adoptar" << endl;
-		return nullptr;
-	}
-}
+//Animal* Refugio::darEnAdopcion(int indice, Adoptador* adoptador) {
+//	// Verificar si hay animales disponibles para adoptar
+//	if (!tieneAnimales()) {
+//		cout << "No hay algun animal para adoptar" << endl;
+//		return nullptr;
+//	}
+//}
 
 vector<Animal*> Refugio::getAnimales() {
 	return animales;
@@ -95,4 +95,20 @@ bool Refugio::tieneAnimales() const {
 
 bool Refugio::tieneAnimalesAdoptados() const {
 	return !animalesAdoptados.empty();
+}
+
+void Refugio::darEnAdopcion(Animal* animal, Adoptador* adoptador) {
+	for (auto a = animales.begin(); a != animales.end(); ++a) {
+		if (*a == animal) {
+			animales.erase(a);
+			adoptador->adoptarAnimal(animal);
+			cout << animal->getNombre() << " dado en adopcion a " << adoptador->getNombre() << endl;
+			return;
+		}
+	}
+	cout << "Animal no encontrado" << endl;
+}
+
+vector<Animal*> Refugio::getAnimales() const {
+	return animales;
 }

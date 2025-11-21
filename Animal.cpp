@@ -1,6 +1,9 @@
 #include "Animal.h"
 
-Animal::Animal(string nombre, int edad, string sexo) {
+Animal::Animal(string nombre, int edad, string sexo) : nombre(nombre), edad(edad), sexo(sexo),
+	felicidad(100), alimentacion(100), salud(100) {
+	if (edad < 0) this->edad = 0;
+	if (sexo != "Hembra" && sexo != "Macho") this->sexo = "Hembra";
 }
 
 string Animal::getNombre() const {

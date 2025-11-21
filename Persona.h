@@ -12,7 +12,7 @@ protected:
 	string ID;
 
 public:
-    Persona(string n, int e, string s, string id);
+	Persona(string nombre, int edad, string sexo, string ID);
     virtual ~Persona();
 
 	// Metodos
