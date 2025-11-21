@@ -35,3 +35,23 @@ void Adoptador::alimentar(Animal* a) {
 	a->setAlimentacion(a->getAlimentacion() + 40);
 	cout << "Se alimento " << a->getNombre() << " Se aumento la alimentacion: " << a->getAlimentacion() << endl;
 }
+
+void Adoptador::adoptarAnimal(Animal* animal) {
+	animales.push_back(animal);
+	cout << "Se adopto: " << animal->getNombre();
+}
+
+void Adoptador::mostrarAnimalesAdoptados() const {
+	if (animales.empty()) {
+		cout << "No hay animales adoptados" << endl;
+		return;
+	} 
+	for (size_t i = 0; i < animales.size(); ++i) {
+		cout << i + 1 << ". "; animales[i]->mostrarInfo();
+		cout << endl;
+	}
+}
+
+vector<Animal*> Adoptador::getAnimales() {
+	return animales;
+}
