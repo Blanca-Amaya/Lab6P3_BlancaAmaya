@@ -16,8 +16,6 @@ public:
 	void agregarAnimal(Animal* animal);
 	void mostrarAnimales() const;
 	void mostrarAnimalesAdoptados() const;
-	void acariciar(Animal* a);
-	void alimentar(Animal* a);
 	Animal* darEnAdopcion(int indice, Adoptador* adoptador);
 
 	// Getters
