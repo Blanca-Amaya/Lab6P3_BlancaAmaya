@@ -129,6 +129,7 @@
   <ItemGroup>
     <ClCompile Include="Adoptador.cpp" />
     <ClCompile Include="Animal.cpp" />
+    <ClCompile Include="Gatos.cpp" />
     <ClCompile Include="Lab6P3_BlancaAmaya.cpp" />
     <ClCompile Include="Perro.cpp" />
     <ClCompile Include="Persona.cpp" />
@@ -137,6 +138,7 @@
   <ItemGroup>
     <ClInclude Include="Adoptador.h" />
     <ClInclude Include="Animal.h" />
+    <ClInclude Include="Gatos.h" />
     <ClInclude Include="Perro.h" />
     <ClInclude Include="Persona.h" />
     <ClInclude Include="Refugio.h" />
