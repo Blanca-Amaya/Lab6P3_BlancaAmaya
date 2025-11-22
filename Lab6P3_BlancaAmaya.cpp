@@ -1,15 +1,43 @@
-#include <iostream>
+﻿#include <iostream>
 #include "Animal.h"
 #include "Persona.h"
 #include "Perro.h"
 #include "Gatos.h"
 #include "Adoptador.h"
 #include "Refugio.h"
+#include <cstdlib>
+#include <ctime>
+#include <string>
+#include <locale>
 using namespace std;
 
+Refugio* refugio = new Refugio();
+Adoptador* adoptadorActual = nullptr;
+
+void crearAdoptador() {
+    if (!adoptadorActual) {
+        string nombre, sexo, ID;
+        int edad;
+        cout << "Nombre: ";
+        cin.ignore();
+        getline(cin, nombre);
+        cout << "Edad: ";
+        cin >> edad;
+        cout << "Sexo: ";
+        cin >> sexo;
+        cout << "ID: ";
+        cin >> ID;
+        adoptadorActual = new Adoptador(nombre, edad, sexo, ID);
+        cout << "Adoptador registrado exitosamente" << endl;
+    }
+}
+
 void menuAdoptador() {
+    crearAdoptador();
     int opcion;
     bool resp = true;
+    vector<Animal*> animales = adoptadorActual->getAnimales();
+    vector<Animal*> animalesRefugio = refugio->getAnimales();
     while (resp) {
         cout << "*-*-*-*-*-*-*-*-*-*-* Menú Adoptador *-*-*-*-*-*-*-*-*-*-*" << endl;
         cout << "1. Renonbrar" << endl;
@@ -20,16 +48,48 @@ void menuAdoptador() {
         cout << "Ingrese opción: "; cin >> opcion;
         switch (opcion) {
         case 1:
-
-            break;
+            
         case 2:
+            if (animales.empty()) {
+                cout << "No tienes animales adoptados para alimentar." << endl;
+                break;
+            }
+            cout << "Seleccione animal para alimentar:" << endl;
+            for (int i = 0; i < animales.size(); ++i) {
+                cout << i + 1 << ". " << animales[i]->getNombre() << endl;
+            }
 
+            int seleccion;
+            cin >> seleccion;
+            if (seleccion > 0 && seleccion <= animales.size()) {
+                adoptadorActual->alimentar(animales[seleccion - 1]);
+            }
+            else {
+                cout << "Selección inválida." << endl;
+            }
             break;
         case 3:
+            /*if (animales.empty()) {
+                cout << "No tienes animales adoptados para acariciar." << endl;
+                break;
+            }
 
-            break;
+            cout << "Seleccione animal para acariciar:" << endl;
+            for (int i = 0; i < animales.size(); ++i) {
+                cout << i + 1 << ". " << animales[i]->getNombre() << endl;
+            }
+
+            int seleccion;
+            cin >> seleccion;
+            if (seleccion > 0 && seleccion <= animales.size()) {
+                adoptadorActual->acariciar(animales[seleccion - 1]);
+            }
+            else {
+                cout << "Selección inválida." << endl;
+            }
+            break;*/
         case 4:
-
+            adoptadorActual->mostrarAnimalesAdoptados();
             break;
         case 5:
 
@@ -92,10 +152,10 @@ void GestionMascotas() {
         cout << "Ingrese qué cargo desempeñar en el sistema: "; cin >> opcion;
         switch (opcion) {
         case 1:
-            menuAdoptador();
+            menuRefugio();
             break;
         case 2:
-            menuRefugio();
+            menuAdoptador();
             break;
         case 3:
             cout << "Saliendo..." << endl;
@@ -131,5 +191,7 @@ void menu() {
     }
 }
 int main() {
+    setlocale(LC_ALL, "spanish");
+    srand(time(0));
     menu();
 }

@@ -60,9 +60,7 @@ void mostrarEstadisticasRefugio(const Refugio& refugio) {
 	cout << "Animales en refugio: " << refugio.animales.size();
 	cout << "Animales adoptados: " << refugio.animalesAdoptados.size();
 	cout << "Total de animales adoptados y refugiado: " << refugio.animales.size() + refugio.animalesAdoptados.size();
-	// Cantidad de cada tipo (gatos y perros)
 	int gatos = 0, perros = 0;
-	// Animales solo refugiados
 	for (auto animal : refugio.animales) {
 		if (animal->getTipo() == "Gato") {
 			gatos++;
@@ -71,11 +69,9 @@ void mostrarEstadisticasRefugio(const Refugio& refugio) {
 			perros++;
 		}
 	}
-
 	cout << "Gatos refugiados: " << gatos << endl;
 	cout << "Perros refugiados: " << perros << endl;
 
-	// Animales adoptados
 	for (auto animal : refugio.animalesAdoptados) {
 		if (animal->getTipo() == "Gato") {
 			gatos++;

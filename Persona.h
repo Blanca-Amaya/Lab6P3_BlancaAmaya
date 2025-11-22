@@ -1,32 +1,35 @@
 #pragma once
-#include <string>
 #include <iostream>
-#include <vector>
+#include <string>
 using namespace std;
 
 class Persona {
 protected:
-	string nombre;
-	int edad;
-	string sexo;
-	string ID;
+    string nombre;
+    int edad;
+    string sexo;
+    string ID;
 
 public:
-	Persona(string nombre, int edad, string sexo, string ID);
-    virtual ~Persona();
+public:
+    Persona(string nombre, int edad, string sexo, string ID);
+    virtual ~Persona() = default;
 
-	// Metodos
-	// Getters
-	string getNombre() const;
-	int getEdad() const;
-	string getSexo() const;
-	string getID() const;
+    // Getters
+    string getNombre() const;
+    int getEdad() const;
+    string getSexo() const;
+    string getID() const;
 
-	// Setters 
-	void setNombre(string n);
-	void setEdad(int e);
-	void setSexo(string s);
-	void setID(string id);
+    // Setters
+    void setNombre(string nombre);
+    void setEdad(int edad);
+    void setSexo(string sexo);
+    void setID(string ID);
 
-	virtual void mostrarInfo() const = 0;
+    // Método virtual para mostrar información
+    virtual void mostrarInfo() const;
+
+    // Método para validar datos
+    bool validarDatos() const;
 };
